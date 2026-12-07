@@ -22,7 +22,7 @@ public class InventoryListener implements Listener {
   public void onInventoryClick(InventoryClickEvent event) {
     InventoryContainer container = registry.get(event.getWhoClicked().getUniqueId());
 
-    if (container != null && event.getView().getTopInventory().equals(container.getInventory())) {
+    if (container != null && event.getInventory().equals(container.getInventory())) {
       container.onInventoryClick(event);
     }
   }
@@ -31,7 +31,7 @@ public class InventoryListener implements Listener {
   public void onInventoryDrag(InventoryDragEvent event) {
     InventoryContainer container = registry.get(event.getWhoClicked().getUniqueId());
 
-    if (container == null || !event.getView().getTopInventory().equals(container.getInventory())) {
+    if (container == null || !event.getInventory().equals(container.getInventory())) {
       return;
     }
 
